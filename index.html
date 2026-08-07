@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nền Tảng Học Online #1 Cho Học Sinh Tiểu Học</title>
+  <meta name="description" content="Nền tảng học trực tuyến chất lượng cao dành cho học sinh Tiểu học từ Lớp 1 đến Lớp 5. Video bài giảng 5 phút, Podcast trang sách, Ngân hàng 100 câu hỏi và Gia Sư AI.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 1. Top Navigation Bar & Auth Guard Role Switcher -->
+  <header class="top-nav">
+    <div class="brand-logo" onclick="switchRole('student')">
+      <span class="icon">🎒</span>
+      <span>HỌC ONLINE TIỂU HỌC</span>
+    </div>
+
+    <!-- Auth Guard & Role Switcher -->
+    <div class="role-switcher">
+      <span style="font-size: 0.82rem; font-weight: 700; color: #666;">Auth Guard:</span>
+      <button class="role-btn active" id="role-btn-student" onclick="switchRole('student')">👧 Học Sinh</button>
+      <button class="role-btn" id="role-btn-teacher" onclick="switchRole('teacher')">👩‍🏫 Giáo Viên</button>
+      <button class="role-btn" id="role-btn-admin" onclick="switchRole('admin')">⚙️ Admin</button>
+    </div>
+
+    <div class="user-profile-badge">
+      <span class="avatar" id="user-avatar">👧</span>
+      <span id="user-display-name">Nguyễn Văn An (Học sinh)</span>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+
+    <!-- STUDENT VIEW WORKSPACE -->
+    <div id="student-view-workspace">
+      
+      <!-- Banner Title Section (Exact Copy from UI Design Image 2) -->
+      <section class="hero-header">
+        <h1>NỀN TẢNG HỌC ONLINE #1 DÀNH CHO HỌC SINH TIỂU HỌC</h1>
+        <div class="cta-badges-group">
+          <button class="cta-badge-btn online" onclick="scrollToCourses()">
+            💻 Học Online
+          </button>
+          <button class="cta-badge-btn apple" onclick="alert('Đã chuyển hướng tới App Store để tải ứng dụng!')">
+            🍎 App Store
+          </button>
+          <button class="cta-badge-btn google" onclick="alert('Đã chuyển hướng tới Google Play Store!')">
+            🤖 Google Play
+          </button>
+        </div>
+      </section>
+
+      <!-- Subject & Grade Selector Header (Matching Image 2) -->
+      <section class="subject-section-header" id="courses-section">
+        <div class="subject-title">
+          <div class="blue-line"></div>
+          <h2 id="current-subject-heading">Toán</h2>
+        </div>
+
+        <div class="grade-selector">
+          <label>Lớp</label>
+          <div class="grade-pill active" onclick="selectGrade(1, this)">1</div>
+          <div class="grade-pill" onclick="selectGrade(2, this)">2</div>
+          <div class="grade-pill" onclick="selectGrade(3, this)">3</div>
+          <div class="grade-pill" onclick="selectGrade(4, this)">4</div>
+          <div class="grade-pill" onclick="selectGrade(5, this)">5</div>
+        </div>
+      </section>
+
+      <!-- Subject Tabs Selector -->
+      <nav class="subject-tabs">
+        <button class="subject-tab active" onclick="selectSubject('Toán', this)">📐 Toán</button>
+        <button class="subject-tab" onclick="selectSubject('Tiếng Việt', this)">📚 Tiếng Việt</button>
+        <button class="subject-tab" onclick="selectSubject('Tiếng Anh', this)">🔤 Tiếng Anh</button>
+      </nav>
+
+      <!-- Courses Grid Layout (Matching Image 2: Left Combo Hero Card + Right 3 Cards Grid) -->
+      <section class="courses-grid-layout" id="courses-grid-container">
+        <!-- Rendered dynamically by app.js -->
+      </section>
+
+    </div>
+
+    <!-- TEACHER DASHBOARD WORKSPACE -->
+    <div class="teacher-dashboard-view" id="teacher-view-workspace">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 style="font-weight: 800; color: #1e293b;">👩‍🏫 Dashboard Quản Lý Của Giáo Viên</h2>
+        <button class="btn-card-action" onclick="openAddQuestionModal()">+ Thêm Câu Hỏi Vào Ngân Hàng (100+)</button>
+      </div>
+
+      <!-- Stats Overview -->
+      <div class="stats-overview-grid" id="teacher-stats-container">
+        <div class="stat-card">
+          <h4>Tổng Học Sinh</h4>
+          <div class="value" id="stat-students">--</div>
+        </div>
+        <div class="stat-card">
+          <h4>Ngân Hàng Câu Hỏi</h4>
+          <div class="value" id="stat-quizzes">--</div>
+        </div>
+        <div class="stat-card">
+          <h4>Bài Làm Đã Nộp</h4>
+          <div class="value" id="stat-results">--</div>
+        </div>
+        <div class="stat-card">
+          <h4>Phản Hồi Chờ Duyệt</h4>
+          <div class="value" id="stat-feedback" style="color: #f37021;">--</div>
+        </div>
+      </div>
+
+      <!-- Feedback List & Question Bank Tabs -->
+      <div style="margin-top: 30px;">
+        <h3 style="font-weight: 800; margin-bottom: 12px;">📩 Phản Hồi Từ Học Sinh</h3>
+        <table class="table-custom">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Học Sinh</th>
+              <th>Chủ Đề</th>
+              <th>Nội Dung</th>
+              <th>Trạng Thái</th>
+              <th>Thao Tác</th>
+            </tr>
+          </thead>
+          <tbody id="teacher-feedback-tbody">
+            <!-- Dynamic rows -->
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 40px;">
+        <h3 style="font-weight: 800; margin-bottom: 12px;">📋 Ngân Hàng Câu Hỏi Trắc Nghiệm (100+ Câu)</h3>
+        <table class="table-custom">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Môn</th>
+              <th>Lớp</th>
+              <th>Nội Dung Câu Hỏi</th>
+              <th>Độ Khó</th>
+            </tr>
+          </thead>
+          <tbody id="teacher-quiz-tbody">
+            <!-- Dynamic rows -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Interactive Learning Modal (5-min Videos, Book Podcasts, Flashcards, Quiz Engine) -->
+  <div class="modal-backdrop" id="learning-modal">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 id="modal-course-title">Tên Khóa Học</h3>
+        <button class="modal-close-btn" onclick="closeLearningModal()">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="modal-tab-item active" id="mtab-video" onclick="switchModalTab('video')">📹 Video 5 Phút</button>
+        <button class="modal-tab-item" id="mtab-podcast" onclick="switchModalTab('podcast')">🎧 Podcast Trang Sách</button>
+        <button class="modal-tab-item" id="mtab-flashcard" onclick="switchModalTab('flashcard')">🎴 Flashcard Dynamic</button>
+        <button class="modal-tab-item" id="mtab-quiz" onclick="switchModalTab('quiz')">🎮 Luyện Tập Quiz Game</button>
+        <button class="modal-tab-item" id="mtab-feedback" onclick="switchModalTab('feedback')">💬 Gửi Phản Hồi Cô Giáo</button>
+      </div>
+
+      <div class="modal-body" id="modal-content-area">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating AI Assistant Chat Widget ("Gia Sư AI Tiểu Học") -->
+  <button class="ai-widget-button" onclick="toggleAIChat()">
+    <span>🤖</span> Gia Sư AI Tiểu Học
+  </button>
+
+  <div class="ai-chat-box" id="ai-chat-box">
+    <div class="ai-chat-header">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span>🤖</span>
+        <span>Gia Sư AI Tiểu Học</span>
+      </div>
+      <button style="background: transparent; border: none; color: white; cursor: pointer; font-size: 1.1rem;" onclick="toggleAIChat()">✕</button>
+    </div>
+
+    <div class="ai-chat-messages" id="ai-chat-messages">
+      <div class="chat-bubble ai">
+        👋 Chào em! Cô là <strong>Gia Sư AI Tiểu Học</strong>. Em có thắc mắc bài tập Toán, Tiếng Việt Lớp 1-5 nào cần cô giải đáp từng bước không nè?
+      </div>
+    </div>
+
+    <div class="ai-chat-input-row">
+      <input type="text" id="ai-user-input" placeholder="Hỏi bài tập (ví dụ: 5 + 3 = ?)" onkeypress="if(event.key === 'Enter') sendAIMessage()">
+      <button onclick="sendAIMessage()">➤</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
