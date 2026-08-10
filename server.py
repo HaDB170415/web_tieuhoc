@@ -6,7 +6,7 @@ import urllib.parse
 import os
 import sys
 
-from database import DB_FILE, init_db
+from database import DB_FILE, init_db, SUPABASE_URL, SUPABASE_ANON_KEY
 
 PORT = 8080
 
@@ -49,8 +49,18 @@ class PrimarySchoolAPIHandler(http.server.SimpleHTTPRequestHandler):
             cursor = conn.cursor()
 
             try:
+                # 0. Supabase Config Endpoint
+                if path == '/api/config':
+                    return self.send_json({
+                        "success": True,
+                        "supabase": {
+                            "url": SUPABASE_URL,
+                            "anonKey": SUPABASE_ANON_KEY
+                        }
+                    })
+
                 # 1. Auth Endpoint
-                if path == '/api/auth/me':
+                elif path == '/api/auth/me':
                     # Simulated auth state
                     user_id = query_params.get('user_id', ['1'])[0]
                     cursor.execute('SELECT id, username, name, role, grade, avatar FROM users WHERE id = ?', (user_id,))
