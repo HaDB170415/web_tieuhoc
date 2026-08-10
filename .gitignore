@@ -1,0 +1,11 @@
+# Environment variables (chứa chìa khóa bảo mật)
+.env
+
+# Python cache & database local
+__pycache__/
+*.pyc
+database.db
+
+# System files
+.DS_Store
+Thumbs.db
